@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
+<addon id="plugin.video.aniverse" name="AniVerse" version="1.6.0" provider-name="AniVerse">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="script.module.pyqrcode" version="1.2.1"/>
+    <import addon="script.aniverse" version="1.0.1"/>
+  </requires>
+  <!-- No <provides>: the Video add-ons tile is script.aniverse, which opens AniVerse without Kodi's
+       folder screen. plugin:// links (playback, widgets, classic lists) work as before. -->
+  <extension point="xbmc.python.pluginsource" library="default.py"/>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <reuselanguageinvoker>true</reuselanguageinvoker>
+    <summary lang="en_GB">Personal anime add-on with TorBox or Real-Debrid playback</summary>
+    <description lang="en_GB">Browse anime, choose a source yourself and play it through your own TorBox (or Real-Debrid) account. For personal use.</description>
+    <platform>all</platform>
+    <license>Personal use</license>
+    <news>1.6.0: This week, an airing calendar on the rail. English dub per episode: DUB or SUB on each episode from real English-dub releases, DUB to E4 on your shows, and files that only say Dubbed or Multi-Audio are marked English not confirmed; a file with no English audio offers another source. NEW badge on Continue Watching. Smoother motion, stronger focus on cards, a clock in the corner, show logos (optional fanart.tv key) and a Details panel. Back up and restore under Settings, Maintenance (keys are never saved). 1.5.0: Cinematic look and the Cloud Files page.</news>
+    <assets>
+      <icon>aniverse-icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
 <addon id="plugin.video.aniverse" name="AniVerse" version="1.4.3" provider-name="AniVerse">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
@@ -46,26 +69,23 @@
     </assets>
   </extension>
 </addon>
-<addon id="plugin.video.aniverse" name="AniVerse" version="1.4.1" provider-name="AniVerse">
+<!-- AniVerse's tile under Video add-ons. Kodi starts a script straight away, so AniVerse opens without
+     Kodi's folder screen first (a plugin tile always goes through it). The plugin imports this add-on. -->
+<addon id="script.aniverse" name="AniVerse" version="1.0.1" provider-name="AniVerse">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
-    <import addon="script.module.pyqrcode" version="1.2.1"/>
-    <import addon="script.aniverse" version="1.0.0"/>
   </requires>
-  <!-- No <provides>: the Video add-ons tile is script.aniverse, which opens AniVerse without Kodi's
-       folder screen. plugin:// links (playback, widgets, classic lists) work as before. -->
-  <extension point="xbmc.python.pluginsource" library="default.py"/>
-  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.python.script" library="launcher.py">
+    <provides>video</provides>
+  </extension>
   <extension point="xbmc.addon.metadata">
-    <reuselanguageinvoker>true</reuselanguageinvoker>
-    <summary lang="en_GB">Personal anime add-on with TorBox or Real-Debrid playback</summary>
-    <description lang="en_GB">Browse anime, choose a source yourself and play it through your own TorBox (or Real-Debrid) account. For personal use.</description>
+    <summary lang="en_GB">Opens AniVerse</summary>
+    <description lang="en_GB">Starts AniVerse. Installed together with AniVerse.</description>
     <platform>all</platform>
     <license>Personal use</license>
-    <news>1.4.1: The show page shows whether the next episode has streams (available, sub only, not available, or could not check right now) and marks episodes already checked. 1.4.0: Cleaner sidebar with a collapsible Explore group; My TorBox moved into Settings. New My Anime List page with status cards and counts. Continue Watching only lists shows you have started and shows whether the next episode is available, dub only, upcoming or not available (also in the MyAnimeList lists). Add to or remove from MyAnimeList in the long-press menu. 1.3.1: AniVerse opens straight away from Video add-ons, without Kodi's folder screen first. 1.3.0: Related &amp; sequels shows the whole franchise in rows — every sequel and prequel season, side stories, OVAs &amp; specials and movies, oldest first.</news>
     <assets>
       <icon>aniverse-icon.png</icon>
-      <fanart>fanart.png</fanart>
+      <fanart>fanart.jpg</fanart>
     </assets>
   </extension>
 </addon>
@@ -86,6 +106,27 @@
     <assets>
       <icon>aniverse-icon.png</icon>
       <fanart>fanart.png</fanart>
+    </assets>
+  </extension>
+</addon>
+<!-- Points Kodi at the AniVerse update feed (DEC-038/039). REPO_URL in tools/build.py must match. -->
+<addon id="repository.aniverse" name="AniVerse Repository" version="1.0.2" provider-name="AniVerse">
+  <extension point="xbmc.addon.repository" name="AniVerse Repository">
+    <dir minversion="19.0.0">
+      <info compressed="false">https://chiefabs6-ops.github.io/aniverse-repo/addons.xml</info>
+      <checksum verify="sha256">https://chiefabs6-ops.github.io/aniverse-repo/addons.xml.sha256</checksum>
+      <datadir zip="true">https://chiefabs6-ops.github.io/aniverse-repo/</datadir>
+      <hashes>sha256</hashes>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Updates for AniVerse</summary>
+    <description lang="en_GB">Install this once; Kodi then offers AniVerse updates from it.</description>
+    <platform>all</platform>
+    <license>Personal use</license>
+    <assets>
+      <icon>aniverse-icon.png</icon>
+      <fanart>fanart.jpg</fanart>
     </assets>
   </extension>
 </addon>
